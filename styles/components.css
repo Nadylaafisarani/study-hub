@@ -1,0 +1,271 @@
+/* ============ BUTTONS ============ */
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: white; border: none; padding: 11px 20px; border-radius: 40px;
+  font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; transition: all 0.2s; font-family: inherit; box-shadow: 0 6px 16px rgba(20, 184, 166, 0.25);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35); }
+
+.btn-icon {
+  background: var(--teal-light); border: none; color: var(--teal-dark);
+  width: 44px; height: 44px; border-radius: 12px; cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center; transition: 0.15s; flex-shrink: 0;
+}
+.btn-icon:hover { background: var(--teal); color: white; }
+
+.icon-btn {
+  width: 42px; height: 42px; border-radius: 50%; background: white; border: 1px solid var(--border);
+  cursor: pointer; color: var(--text-light); font-size: 1rem; transition: 0.15s;
+}
+.icon-btn:hover { color: var(--teal-dark); border-color: var(--teal); }
+.icon-btn.active { background: var(--teal-light); color: var(--teal-dark); border-color: var(--teal); }
+
+/* ============ STATS CARD ============ */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-bottom: 28px; }
+.stat-card {
+  background: var(--card-bg); padding: 20px 18px; border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; gap: 14px; border: 1px solid var(--border); transition: 0.2s;
+}
+.stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.stat-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+.stat-teal .stat-icon { background: var(--teal-light); color: var(--teal-dark); }
+.stat-amber .stat-icon { background: var(--amber-light); color: var(--amber-dark); }
+.stat-coral .stat-icon { background: var(--coral-light); color: var(--coral-dark); }
+.stat-purple .stat-icon { background: var(--purple-light); color: var(--purple-dark); }
+.stat-info h3 { font-size: 1.55rem; font-weight: 700; }
+.stat-info p { color: var(--text-light); font-size: 0.82rem; }
+
+/* ============ MODAL & FORM ============ */
+.modal { display: none; position: fixed; inset: 0; background: rgba(28, 25, 23, 0.4); backdrop-filter: blur(6px); align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+.modal.active { display: flex; }
+.modal-content {
+  background: white; border-radius: 22px; padding: 32px; width: 100%; max-width: 480px;
+  position: relative; box-shadow: 0 30px 70px rgba(0,0,0,0.25);
+  animation: pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); max-height: 90vh; overflow-y: auto;
+}
+.close-modal { position: absolute; top: 16px; right: 20px; font-size: 1.8rem; cursor: pointer; color: var(--text-light); line-height: 1; transition: 0.15s; }
+.close-modal:hover { color: var(--coral-dark); }
+.modal-content h3 { font-size: 1.2rem; margin-bottom: 4px; }
+.modal-form { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+.modal-form label { font-size: 0.82rem; font-weight: 600; color: var(--text-light); margin-bottom: -8px; }
+.modal-form input, .modal-form select, .modal-form textarea {
+  padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 12px;
+  font-family: inherit; font-size: 0.92rem; background: #fdfcfb; transition: 0.15s; width: 100%; color: var(--text);
+}
+.modal-form input:focus, .modal-form select:focus, .modal-form textarea:focus { outline: none; border-color: var(--teal); background: white; box-shadow: 0 0 0 4px var(--teal-light); }
+.modal-form textarea { resize: vertical; min-height: 80px; }
+
+/* Modal Actions (Tombol Batal & Simpan) */
+.modal-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+.btn-cancel {
+  padding: 11px 20px; border-radius: 40px; border: 1.5px solid var(--coral);
+  background: transparent; color: var(--coral-dark); font-family: inherit;
+  font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
+}
+.btn-cancel:hover { background: var(--coral-light); transform: translateY(-2px); }
+
+/* Upload File */
+.file-input-wrapper {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px dashed var(--border); border-radius: var(--radius-sm); padding: 24px 16px;
+  text-align: center; cursor: pointer; transition: all 0.2s ease; background: #fdfcfb; width: 100%;
+}
+.file-input-wrapper:hover { border-color: var(--teal); background: var(--teal-light); }
+.file-input-wrapper i { font-size: 1.8rem; color: var(--text-light); margin-bottom: 8px; transition: color 0.2s; }
+.file-input-wrapper:hover i { color: var(--teal-dark); }
+.file-input-wrapper p { font-size: 0.88rem; color: var(--text-light); margin: 0; word-break: break-all; transition: color 0.2s; }
+.file-input-wrapper input[type="file"] { position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer; }
+
+/* ============ ACCORDION MATERI ============ */
+.folder-group { margin-bottom: 30px; width: 100%; }
+.folder-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+.folder-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--teal-light); color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.folder-header h3 { font-size: 1.15rem; margin: 0; color: var(--text); }
+.folder-header span { font-size: 0.8rem; color: var(--text-light); }
+
+.accordion-list { display: flex; flex-direction: column; gap: 10px; }
+.accordion-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; transition: 0.2s; }
+.accordion-item:hover { border-color: var(--teal-light); box-shadow: var(--shadow-sm); }
+.accordion-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; cursor: pointer; user-select: none; background: white; }
+.acc-title { display: flex; align-items: center; gap: 14px; }
+.acc-title h4 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text); }
+.acc-meta { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; display: flex; align-items: center; gap: 6px; }
+.acc-icon { color: var(--text-light); transition: transform 0.3s ease; }
+
+.accordion-body { max-height: 0; overflow: hidden; padding: 0 20px; background: #faf9f8; transition: all 0.3s ease; border-top: 1px solid transparent; }
+.accordion-item.active .accordion-body { max-height: 500px; padding: 20px; border-top-color: var(--border); }
+.accordion-item.active .acc-icon { transform: rotate(180deg); color: var(--teal); }
+.accordion-body p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 16px; line-height: 1.6; }
+
+/* Tombol Aksi di dalam Accordion */
+.card-actions { display: flex; gap: 8px; margin-top: auto; border-top: 1px dashed var(--border); padding-top: 12px; }
+.card-actions button { flex: 1; justify-content: center; background: transparent; border: 1px solid var(--border); color: var(--text-light); cursor: pointer; font-size: 0.82rem; padding: 8px 10px; border-radius: 8px; transition: all 0.15s; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; }
+.card-actions button:hover { background: var(--bg); color: var(--text); border-color: var(--text-light); }
+.card-actions .btn-edit-materi:hover { color: var(--teal-dark); background: var(--teal-light); border-color: var(--teal); }
+.card-actions .btn-hapus-materi:hover { color: var(--coral-dark); background: var(--coral-light); border-color: var(--coral); }
+
+/* Badge File */
+.pdf-badge { background: var(--coral-light); color: var(--coral-dark); padding: 2px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-bottom: 10px; }
+.pdf-link { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-light); color: var(--teal-dark); padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; text-decoration: none; transition: 0.15s; margin-top: 4px; align-self: flex-start; margin-bottom: 10px; }
+.pdf-link:hover { background: var(--teal); color: white; }
+
+/* ============ TOAST NOTIFIKASI ============ */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--text); color: white; padding: 12px 22px; border-radius: 40px; font-size: 0.88rem; font-weight: 500; z-index: 5000; opacity: 0; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.success { background: var(--teal-dark); }
+.toast.warn { background: var(--coral-dark); }
+
+/* ============ WARNA TOMBOL EDIT & HAPUS ============ */
+
+/* 1. Tombol Edit (Warna Teal/Biru) */
+button.btn-edit-materi, 
+button.btn-edit-catatan, 
+button.btn-edit-tugas,
+button[class*="btn-edit"] {
+  color: var(--teal-dark) !important;
+  background: var(--teal-light) !important;
+  border-color: var(--teal) !important;
+  font-weight: 600;
+}
+
+button.btn-edit-materi:hover, 
+button.btn-edit-catatan:hover, 
+button.btn-edit-tugas:hover,
+button[class*="btn-edit"]:hover {
+  background: var(--teal) !important;
+  color: white !important;
+}
+
+/* 2. Tombol Hapus (Warna Coral/Merah) */
+button.btn-hapus-materi, 
+button.btn-hapus-catatan, 
+button.btn-hapus-tugas,
+button.btn-hapus-jadwal,
+button[class*="btn-hapus"],
+button[class*="hapus-"] {
+  color: var(--coral-dark) !important;
+  background: var(--coral-light) !important;
+  border-color: var(--coral) !important;
+  font-weight: 600;
+}
+
+button.btn-hapus-materi:hover, 
+button.btn-hapus-catatan:hover, 
+button.btn-hapus-tugas:hover,
+button.btn-hapus-jadwal:hover,
+button[class*="btn-hapus"]:hover,
+button[class*="hapus-"]:hover {
+  background: var(--coral) !important;
+  color: white !important;
+}
+
+/* 3. Tombol Aksi Tugas (Ceklis/Selesai) */
+button.btn-selesai-tugas,
+button[class*="btn-selesai"] {
+  color: var(--purple-dark) !important;
+  background: var(--purple-light) !important;
+  border-color: var(--purple) !important;
+}
+button.btn-selesai-tugas:hover,
+button[class*="btn-selesai"]:hover {
+  background: var(--purple) !important;
+  color: white !important;
+}
+
+/* ============ DESAIN KARTU CATATAN ============ */
+
+/* 1. Pengaturan Grid agar ada jarak antar kartu */
+#catatanList.grid-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px; /* Jarak antar kartu */
+  align-items: start;
+}
+
+/* 2. Desain Kotak Kartu */
+#catatanList .grid-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Bayangan halus agar terlihat timbul */
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden; /* Memastikan garis warna di atas tidak keluar kotak */
+}
+
+/* Efek saat kursor diarahkan ke kartu */
+#catatanList .grid-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* 3. Garis Warna di Atas Kartu */
+#catatanList .grid-card .card-accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+}
+
+/* 4. Memperbaiki Tombol Edit & Hapus di dalam Kartu */
+#catatanList .card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  border-top: 1px dashed var(--border);
+  padding-top: 16px;
+}
+
+#catatanList .card-actions button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* ============ TOMBOL BACA (BIRU TUA) ============ */
+.btn-read-catatan {
+  color: #1e3a8a !important; /* Biru Tua */
+  background: #dbeafe !important; /* Latar Biru Muda */
+  border: 1px solid #1e3a8a !important;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-read-catatan:hover {
+  background: #1e3a8a !important; /* Biru Tua Penuh */
+  color: white !important;
+}
+
+/* Mengatur agar 3 tombol muat dengan rapi (tidak berubah ukuran) */
+#catatanList .card-actions {
+  display: flex;
+  gap: 6px; 
+  margin-top: 16px;
+  border-top: 1px dashed var(--border);
+  padding-top: 12px;
+}
+
+#catatanList .card-actions button {
+  flex: 1; /* Membagi 3 tombol sama rata */
+  padding: 8px 4px;
+  font-size: 0.8rem; /* Sedikit dikecilkan agar teks muat */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+}
