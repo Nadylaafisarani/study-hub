@@ -57,6 +57,27 @@ body {
   font-size: 1.35rem; font-weight: 700; color: var(--text); padding: 8px 8px 28px;
 }
 
+.sidebar-close {
+  display: none;
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #faf7f4;
+  color: var(--text-light);
+  font-size: 1.05rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.sidebar-close:hover {
+  background: var(--coral-light);
+  color: var(--coral-dark);
+  border-color: var(--coral);
+}
+
 .logo-icon {
   width: 40px; height: 40px; border-radius: 12px;
   background: linear-gradient(135deg, var(--teal), var(--teal-dark));

@@ -8,12 +8,20 @@ const sections = {
   catatan: document.getElementById('catatan'),
 };
 
+function setSidebarOpen(isOpen) {
+  const sidebar = document.querySelector('.sidebar');
+  const menuIcon = document.querySelector('#menuToggle i');
+  if (sidebar) sidebar.classList.toggle('open', isOpen);
+  if (menuIcon) {
+    menuIcon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+  }
+}
+
 export function showPage(id) {
   Object.values(sections).forEach((s) => s && s.classList.remove('active'));
   if (sections[id]) sections[id].classList.add('active');
   navItems.forEach((b) => b.classList.toggle('active', b.dataset.page === id));
-  const sidebar = document.querySelector('.sidebar');
-  if (sidebar) sidebar.classList.remove('open');
+  setSidebarOpen(false);
 }
 
 export function initNavigation() {
@@ -22,12 +30,31 @@ export function initNavigation() {
   });
 
   const menuToggle = document.getElementById('menuToggle');
+  const sidebarClose = document.getElementById('sidebarClose');
+  const sidebar = document.querySelector('.sidebar');
+
   if (menuToggle) {
     menuToggle.addEventListener('click', () => {
-      const sidebar = document.querySelector('.sidebar');
-      if (sidebar) sidebar.classList.toggle('open');
+      const isOpen = sidebar ? !sidebar.classList.contains('open') : false;
+      setSidebarOpen(isOpen);
     });
   }
+
+  if (sidebarClose) {
+    sidebarClose.addEventListener('click', () => setSidebarOpen(false));
+  }
+
+  document.addEventListener('click', (e) => {
+    if (
+      sidebar &&
+      sidebar.classList.contains('open') &&
+      !sidebar.contains(e.target) &&
+      menuToggle &&
+      !menuToggle.contains(e.target)
+    ) {
+      setSidebarOpen(false);
+    }
+  });
 
   const currentDateEl = document.getElementById('currentDate');
   if (currentDateEl) {

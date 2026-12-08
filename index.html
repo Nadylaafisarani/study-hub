@@ -1,350 +1,301 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Study Hub · manajemen mahasiswa</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="icon" type="image/png" href="./assets/notes.png" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-    <link rel="stylesheet" href="./styles/base.css" />
-    <link rel="stylesheet" href="./styles/components.css" />
-    <link rel="stylesheet" href="./styles/pages.css" />
-  </head>
-  <body>
-    <!-- OVERLAY ANIMASI LOADING -->
-    <div id="loadingOverlay" class="loading-overlay">
-      <div class="loading-box">
-        <div class="app-spinner">
-          <div class="spinner-ring"></div>
-          <i class="fas fa-graduation-cap spinner-icon"></i>
-        </div>
-        <h4 id="loadingTitle">Memproses...</h4>
-        <p id="loadingSubtitle">Mohon tunggu sebentar</p>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Hub · manajemen mahasiswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/png" href="./assets/notes.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+  <link rel="stylesheet" href="./styles/pages.css" />
+</head>
+
+<body>
+  <!-- OVERLAY ANIMASI LOADING -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-box">
+      <div class="app-spinner">
+        <div class="spinner-ring"></div>
+        <i class="fas fa-graduation-cap spinner-icon"></i>
       </div>
+      <h4 id="loadingTitle">Memproses...</h4>
+      <p id="loadingSubtitle">Mohon tunggu sebentar</p>
     </div>
+  </div>
 
-    <!-- HALAMAN LOGIN & REGISTER -->
-    <div id="authWrapper" class="auth-wrapper">
-      <div class="auth-card">
-        <div class="auth-header">
-          <div class="logo-icon auth-logo-icon">
-            <i class="fas fa-graduation-cap"></i>
-          </div>
-          <h1>StudyHub</h1>
-          <p>Mengelola kebutuhan kuliahmu dengan rapi dan teratur</p>
+  <!-- HALAMAN LOGIN & REGISTER -->
+  <div id="authWrapper" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo-icon auth-logo-icon">
+          <i class="fas fa-graduation-cap"></i>
         </div>
-
-        <div class="auth-tabs">
-          <button type="button" class="auth-tab active" id="tabLoginBtn">
-            Masuk
-          </button>
-          <button type="button" class="auth-tab" id="tabRegisterBtn">
-            Daftar Akun
-          </button>
-        </div>
-
-        <!-- FORM LOGIN -->
-        <form id="loginForm" class="auth-form active">
-          <div class="auth-field">
-            <label for="loginIdentifier">Email atau Username</label>
-            <div class="auth-input-wrap">
-              <i class="fas fa-user input-icon"></i>
-              <input
-                type="text"
-                id="loginIdentifier"
-                placeholder="Masukkan email atau username"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="auth-field">
-            <label for="loginPassword">Kata Sandi</label>
-            <div class="auth-input-wrap">
-              <i class="fas fa-lock input-icon"></i>
-              <input
-                type="password"
-                id="loginPassword"
-                placeholder="Masukkan kata sandi"
-                required
-              />
-              <button
-                type="button"
-                class="toggle-pw"
-                data-target="loginPassword"
-                title="Lihat Kata Sandi"
-              >
-                <i class="far fa-eye"></i>
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-primary auth-submit-btn">
-            <i class="fas fa-sign-in-alt"></i> Masuk ke StudyHub
-          </button>
-
-          <p class="auth-switch-text">
-            Belum punya akun?
-            <a href="#" id="goToRegister">Daftar sekarang</a>
-          </p>
-        </form>
-
-        <!-- FORM REGISTER -->
-        <form id="registerForm" class="auth-form">
-          <div class="auth-field">
-            <label for="regName">Nama Lengkap</label>
-            <div class="auth-input-wrap">
-              <i class="fas fa-id-card input-icon"></i>
-              <input
-                type="text"
-                id="regName"
-                placeholder="cth: Budi Santoso"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="auth-field">
-            <label for="regUsername">Username</label>
-            <div class="auth-input-wrap">
-              <i class="fas fa-at input-icon"></i>
-              <input
-                type="text"
-                id="regUsername"
-                placeholder="cth: budi_study"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="auth-field">
-            <label for="regEmail">Email</label>
-            <div class="auth-input-wrap">
-              <i class="fas fa-envelope input-icon"></i>
-              <input
-                type="email"
-                id="regEmail"
-                placeholder="cth: nama@mahasiswa.ac.id"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="auth-field">
-            <label for="regPassword">Kata Sandi</label>
-            <div class="auth-input-wrap">
-              <i class="fas fa-lock input-icon"></i>
-              <input
-                type="password"
-                id="regPassword"
-                placeholder="Minimal 4 karakter"
-                minlength="4"
-                required
-              />
-              <button
-                type="button"
-                class="toggle-pw"
-                data-target="regPassword"
-                title="Lihat Kata Sandi"
-              >
-                <i class="far fa-eye"></i>
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-primary auth-submit-btn">
-            <i class="fas fa-user-plus"></i> Buat Akun Baru
-          </button>
-
-          <p class="auth-switch-text">
-            Sudah punya akun?
-            <a href="#" id="goToLogin">Masuk di sini</a>
-          </p>
-        </form>
+        <h1>StudyHub</h1>
+        <p>Mengelola kebutuhan kuliahmu dengan rapi</p>
       </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLoginBtn">
+          Masuk
+        </button>
+        <button type="button" class="auth-tab" id="tabRegisterBtn">
+          Daftar Akun
+        </button>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <form id="loginForm" class="auth-form active">
+        <div class="auth-field">
+          <label for="loginIdentifier">Email atau Username</label>
+          <div class="auth-input-wrap">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="loginIdentifier" placeholder="Masukkan email atau username" required />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="loginPassword">Kata Sandi</label>
+          <div class="auth-input-wrap">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="loginPassword" placeholder="Min. 6 karakter (Aa1!)" minlength="6" required />
+            <button type="button" class="toggle-pw" data-target="loginPassword" title="Lihat Kata Sandi">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+          <small id="loginPasswordWarning" class="password-warning">
+            Minimal 6 karakter, kombinasi huruf kecil, huruf besar, angka, dan simbol.
+          </small>
+        </div>
+
+        <button type="submit" class="btn-primary auth-submit-btn">
+          <i class="fas fa-sign-in-alt"></i> Masuk ke StudyHub
+        </button>
+
+        <p class="auth-switch-text">
+          Belum punya akun?
+          <a href="#" id="goToRegister">Daftar sekarang</a>
+        </p>
+      </form>
+
+      <!-- FORM REGISTER -->
+      <form id="registerForm" class="auth-form">
+        <div class="auth-field">
+          <label for="regName">Nama Lengkap</label>
+          <div class="auth-input-wrap">
+            <i class="fas fa-id-card input-icon"></i>
+            <input type="text" id="regName" placeholder="cth: Budi Santoso" required />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="regUsername">Username</label>
+          <div class="auth-input-wrap">
+            <i class="fas fa-at input-icon"></i>
+            <input type="text" id="regUsername" placeholder="cth: budi_study" required />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="regEmail">Email</label>
+          <div class="auth-input-wrap">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="regEmail" placeholder="cth: nama@mahasiswa.ac.id" required />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="regPassword">Kata Sandi</label>
+          <div class="auth-input-wrap">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="regPassword" placeholder="Min. 6 karakter (Aa1!)" minlength="6" required />
+            <button type="button" class="toggle-pw" data-target="regPassword" title="Lihat Kata Sandi">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+          <small id="regPasswordWarning" class="password-warning">
+            Minimal 6 karakter, kombinasi huruf kecil, huruf besar, angka, dan simbol.
+          </small>
+        </div>
+
+        <button type="submit" class="btn-primary auth-submit-btn">
+          <i class="fas fa-user-plus"></i> Buat Akun Baru
+        </button>
+
+        <p class="auth-switch-text">
+          Sudah punya akun?
+          <a href="#" id="goToLogin">Masuk di sini</a>
+        </p>
+      </form>
     </div>
+  </div>
 
-    <!-- APLIKASI UTAMA -->
-    <div class="app-container" id="appContainer" style="display: none">
-      <aside class="sidebar">
-        <div class="logo-area">
-          <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
-          <span>StudyHub</span>
+  <!-- APLIKASI UTAMA -->
+  <div class="app-container" id="appContainer" style="display: none">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+        <span>StudyHub</span>
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Tutup Menu" title="Tutup Menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-page="dashboard">
+          <i class="fas fa-chart-pie"></i> Dashboard
+        </button>
+        <button class="nav-item" data-page="jadwal">
+          <i class="fas fa-calendar-alt"></i> Jadwal Kuliah
+        </button>
+        <button class="nav-item" data-page="materi">
+          <i class="fas fa-book-open"></i> Materi
+        </button>
+        <button class="nav-item" data-page="tugas">
+          <i class="fas fa-tasks"></i> Tugas & Deadline
+        </button>
+        <button class="nav-item" data-page="catatan">
+          <i class="fas fa-sticky-note"></i> Catatan
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="avatar" id="userAvatar">M</div>
+        <span id="sidebarUserName" class="sidebar-user-name">Mahasiswa</span>
+        <button id="logoutBtn" class="logout-btn" title="Keluar Akun">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="greeting">
+          <h2>Halo, <span id="greetingUserName">Mahasiswa</span> 👋</h2>
+          <p>Kelola kebutuhan kuliahmu dengan rapi</p>
         </div>
-        <nav class="nav-menu">
-          <button class="nav-item active" data-page="dashboard">
-            <i class="fas fa-chart-pie"></i> Dashboard
+        <div class="top-actions">
+          <button class="icon-btn" id="notifBtn" title="Aktifkan Notifikasi">
+            <i class="fas fa-bell"></i>
           </button>
-          <button class="nav-item" data-page="jadwal">
-            <i class="fas fa-calendar-alt"></i> Jadwal Kuliah
-          </button>
-          <button class="nav-item" data-page="materi">
-            <i class="fas fa-book-open"></i> Materi
-          </button>
-          <button class="nav-item" data-page="tugas">
-            <i class="fas fa-tasks"></i> Tugas & Deadline
-          </button>
-          <button class="nav-item" data-page="catatan">
-            <i class="fas fa-sticky-note"></i> Catatan
-          </button>
-        </nav>
-        <div class="sidebar-footer">
-          <div class="avatar" id="userAvatar">M</div>
-          <span id="sidebarUserName" class="sidebar-user-name">Mahasiswa</span>
-          <button id="logoutBtn" class="logout-btn" title="Keluar Akun">
-            <i class="fas fa-sign-out-alt"></i>
+          <div class="date-badge">
+            <i class="far fa-calendar"></i>
+            <span id="currentDate"></span>
+          </div>
+        </div>
+      </header>
+
+      <div id="reminderBanner" class="reminder-banner" style="display: none">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span id="reminderText"></span>
+        <button id="dismissReminder"><i class="fas fa-times"></i></button>
+      </div>
+
+      <section id="dashboard" class="page-section active">
+        <div class="stats-grid">
+          <div class="stat-card stat-teal">
+            <div class="stat-icon"><i class="fas fa-book"></i></div>
+            <div class="stat-info">
+              <h3 id="statMatkul">0</h3>
+              <p>Mata Kuliah</p>
+            </div>
+          </div>
+          <div class="stat-card stat-amber">
+            <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+            <div class="stat-info">
+              <h3 id="totalTugas">0</h3>
+              <p>Tugas Aktif</p>
+            </div>
+          </div>
+          <div class="stat-card stat-coral">
+            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+            <div class="stat-info">
+              <h3 id="totalDeadline">0</h3>
+              <p>Deadline Dekat</p>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-row">
+          <div class="card">
+            <h3>
+              <i class="fas fa-calendar-day" style="color: var(--teal)"></i>
+              Jadwal Hari Ini
+            </h3>
+            <ul id="jadwalHariIniList"></ul>
+          </div>
+          <div class="card">
+            <h3>
+              <i class="fas fa-exclamation-triangle" style="color: var(--coral)"></i>
+              Deadline Terdekat
+            </h3>
+            <ul id="deadlineTerdekatList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="jadwal" class="page-section">
+        <div class="section-header">
+          <h2>
+            <i class="fas fa-calendar-alt" style="color: var(--teal)"></i>
+            Jadwal Kuliah
+          </h2>
+          <button class="btn-primary" id="tambahJadwalBtn">
+            <i class="fas fa-plus"></i> Tambah Jadwal
           </button>
         </div>
-      </aside>
+        <div id="jadwalGrouped" class="jadwal-grouped"></div>
+      </section>
 
-      <main class="main-content">
-        <header class="top-bar">
-          <button class="menu-toggle" id="menuToggle">
-            <i class="fas fa-bars"></i>
+      <section id="materi" class="page-section">
+        <div class="section-header">
+          <h2>
+            <i class="fas fa-book-open" style="color: var(--amber-dark)"></i>
+            Materi Kuliah
+          </h2>
+          <button id="btnTambahMateri" class="btn-primary">
+            <i class="fas fa-plus"></i> Tambah Materi
           </button>
-          <div class="greeting">
-            <h2>Halo, <span id="greetingUserName">Mahasiswa</span> 👋</h2>
-            <p>Kelola kebutuhan kuliahmu dengan rapi</p>
-          </div>
-          <div class="top-actions">
-            <button class="icon-btn" id="notifBtn" title="Aktifkan Notifikasi">
-              <i class="fas fa-bell"></i>
-            </button>
-            <div class="date-badge">
-              <i class="far fa-calendar"></i>
-              <span id="currentDate"></span>
-            </div>
-          </div>
-        </header>
+        </div>
+        <div id="materiList" class="jadwal-grouped" style="display: block"></div>
+      </section>
 
-        <div id="reminderBanner" class="reminder-banner" style="display: none">
-          <i class="fas fa-exclamation-triangle"></i>
-          <span id="reminderText"></span>
-          <button id="dismissReminder"><i class="fas fa-times"></i></button>
+      <section id="tugas" class="page-section">
+        <div class="section-header">
+          <h2>
+            <i class="fas fa-tasks" style="color: var(--coral)"></i> Tugas &
+            Deadline
+          </h2>
+          <button class="btn-primary" id="tambahTugasBtn">
+            <i class="fas fa-plus"></i> Tambah Tugas
+          </button>
+        </div>
+        <div id="tugasList" class="task-list"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- BAGIAN CATATAN YANG DIPERBARUI             -->
+      <!-- ========================================== -->
+      <section id="catatan" class="page-section">
+        <div class="section-header">
+          <h2>
+            <i class="fas fa-sticky-note" style="color: var(--amber-dark)"></i>
+            Catatan
+          </h2>
+          <!-- ID diubah menjadi btnTambahCatatan -->
+          <button class="btn-primary" id="btnTambahCatatan">
+            <i class="fas fa-plus"></i> Catatan Baru
+          </button>
         </div>
 
-        <section id="dashboard" class="page-section active">
-          <div class="stats-grid">
-            <div class="stat-card stat-teal">
-              <div class="stat-icon"><i class="fas fa-book"></i></div>
-              <div class="stat-info">
-                <h3 id="statMatkul">0</h3>
-                <p>Mata Kuliah</p>
-              </div>
-            </div>
-            <div class="stat-card stat-amber">
-              <div class="stat-icon"><i class="fas fa-tasks"></i></div>
-              <div class="stat-info">
-                <h3 id="totalTugas">0</h3>
-                <p>Tugas Aktif</p>
-              </div>
-            </div>
-            <div class="stat-card stat-coral">
-              <div class="stat-icon"><i class="fas fa-clock"></i></div>
-              <div class="stat-info">
-                <h3 id="totalDeadline">0</h3>
-                <p>Deadline Dekat</p>
-              </div>
-            </div>
-          </div>
-          <div class="dashboard-row">
-            <div class="card">
-              <h3>
-                <i class="fas fa-calendar-day" style="color: var(--teal)"></i>
-                Jadwal Hari Ini
-              </h3>
-              <ul id="jadwalHariIniList"></ul>
-            </div>
-            <div class="card">
-              <h3>
-                <i
-                  class="fas fa-exclamation-triangle"
-                  style="color: var(--coral)"
-                ></i>
-                Deadline Terdekat
-              </h3>
-              <ul id="deadlineTerdekatList"></ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="jadwal" class="page-section">
-          <div class="section-header">
-            <h2>
-              <i class="fas fa-calendar-alt" style="color: var(--teal)"></i>
-              Jadwal Kuliah
-            </h2>
-            <button class="btn-primary" id="tambahJadwalBtn">
-              <i class="fas fa-plus"></i> Tambah Jadwal
-            </button>
-          </div>
-          <div id="jadwalGrouped" class="jadwal-grouped"></div>
-        </section>
-
-        <section id="materi" class="page-section">
-          <div class="section-header">
-            <h2>
-              <i class="fas fa-book-open" style="color: var(--amber-dark)"></i>
-              Materi Kuliah
-            </h2>
-            <button id="btnTambahMateri" class="btn-primary">
-              <i class="fas fa-plus"></i> Tambah Materi
-            </button>
-          </div>
-          <div
-            id="materiList"
-            class="jadwal-grouped"
-            style="display: block"
-          ></div>
-        </section>
-
-        <section id="tugas" class="page-section">
-          <div class="section-header">
-            <h2>
-              <i class="fas fa-tasks" style="color: var(--coral)"></i> Tugas &
-              Deadline
-            </h2>
-            <button class="btn-primary" id="tambahTugasBtn">
-              <i class="fas fa-plus"></i> Tambah Tugas
-            </button>
-          </div>
-          <div id="tugasList" class="task-list"></div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- BAGIAN CATATAN YANG DIPERBARUI             -->
-        <!-- ========================================== -->
-        <section id="catatan" class="page-section">
-          <div class="section-header">
-            <h2>
-              <i
-                class="fas fa-sticky-note"
-                style="color: var(--amber-dark)"
-              ></i>
-              Catatan
-            </h2>
-            <!-- ID diubah menjadi btnTambahCatatan -->
-            <button class="btn-primary" id="btnTambahCatatan">
-              <i class="fas fa-plus"></i> Catatan Baru
-            </button>
-          </div>
-
-          <!-- FITUR PENCARIAN DITAMBAHKAN DI SINI -->
-          <div style="margin-bottom: 20px">
-            <input
-              type="text"
-              id="searchCatatan"
-              placeholder="🔍 Cari catatan..."
-              style="
+        <!-- FITUR PENCARIAN DITAMBAHKAN DI SINI -->
+        <div style="margin-bottom: 20px">
+          <input type="text" id="searchCatatan" placeholder="🔍 Cari catatan..." style="
                 padding: 12px 18px;
                 border-radius: 40px;
                 border: 1px solid var(--border);
@@ -354,52 +305,48 @@
                 font-size: 0.9rem;
                 outline: none;
                 transition: 0.2s;
-              "
-            />
-          </div>
+              " />
+        </div>
 
-          <!-- Container ini akan diisi oleh renderCatatan() dari JS -->
-          <div id="catatanList" class="grid-list"></div>
-        </section>
-      </main>
+        <!-- Container ini akan diisi oleh renderCatatan() dari JS -->
+        <div id="catatanList" class="grid-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL FORM -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div id="modalBody"></div>
     </div>
+  </div>
 
-    <!-- MODAL FORM -->
-    <div id="modal" class="modal">
-      <div class="modal-content">
-        <span class="close-modal">&times;</span>
-        <div id="modalBody"></div>
+  <!-- POPUP KONFIRMASI KELUAR AKUN -->
+  <div id="logoutPopup" class="modal">
+    <div class="modal-content logout-popup-card">
+      <div class="logout-popup-icon">
+        <i class="fas fa-sign-out-alt"></i>
+      </div>
+      <h3>Keluar dari Akun?</h3>
+      <p>
+        Apakah Anda yakin ingin keluar dari sesi StudyHub saat ini? Semua data
+        kuliah Anda tetap tersimpan aman.
+      </p>
+      <div class="logout-popup-actions">
+        <button type="button" id="cancelLogoutBtn" class="btn-cancel-logout">
+          Batal
+        </button>
+        <button type="button" id="confirmLogoutBtn" class="btn-confirm-logout">
+          Ya, Keluar
+        </button>
       </div>
     </div>
+  </div>
 
-    <!-- POPUP KONFIRMASI KELUAR AKUN -->
-    <div id="logoutPopup" class="modal">
-      <div class="modal-content logout-popup-card">
-        <div class="logout-popup-icon">
-          <i class="fas fa-sign-out-alt"></i>
-        </div>
-        <h3>Keluar dari Akun?</h3>
-        <p>
-          Apakah Anda yakin ingin keluar dari sesi StudyHub saat ini? Semua data
-          kuliah Anda tetap tersimpan aman.
-        </p>
-        <div class="logout-popup-actions">
-          <button type="button" id="cancelLogoutBtn" class="btn-cancel-logout">
-            Batal
-          </button>
-          <button
-            type="button"
-            id="confirmLogoutBtn"
-            class="btn-confirm-logout"
-          >
-            Ya, Keluar
-          </button>
-        </div>
-      </div>
-    </div>
+  <div id="toast" class="toast"></div>
 
-    <div id="toast" class="toast"></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
 
-    <script type="module" src="./js/main.js"></script>
-  </body>
 </html>

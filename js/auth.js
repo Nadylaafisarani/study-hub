@@ -12,6 +12,57 @@ export function initAuth(onAuthSuccess) {
 
   const loginForm = document.getElementById('loginForm');
   const registerForm = document.getElementById('registerForm');
+  const loginPasswordInput = document.getElementById('loginPassword');
+  const regPasswordInput = document.getElementById('regPassword');
+  const loginPasswordWarning = document.getElementById('loginPasswordWarning');
+  const regPasswordWarning = document.getElementById('regPasswordWarning');
+
+  const DEFAULT_PW_HINT =
+    'Minimal 6 karakter, kombinasi huruf kecil, huruf besar, angka, dan simbol.';
+
+  function validatePassword(password) {
+    const missing = [];
+    if (password.length < 6) missing.push('minimal 6 karakter');
+    if (!/[a-z]/.test(password)) missing.push('huruf kecil');
+    if (!/[A-Z]/.test(password)) missing.push('huruf besar');
+    if (!/[0-9]/.test(password)) missing.push('angka');
+    if (!/[^A-Za-z0-9\s]/.test(password)) missing.push('simbol');
+    return { valid: missing.length === 0, missing };
+  }
+
+  function updatePasswordWarning(inputEl, warningEl, forceShow = false) {
+    if (!inputEl || !warningEl) return { valid: true, missing: [] };
+    const value = inputEl.value;
+
+    if (!value && !forceShow) {
+      warningEl.textContent = DEFAULT_PW_HINT;
+      warningEl.classList.remove('invalid', 'valid');
+      return { valid: false, missing: [] };
+    }
+
+    const result = validatePassword(value);
+    if (result.valid) {
+      warningEl.textContent = '✓ Kata sandi memenuhi syarat keamanan.';
+      warningEl.classList.remove('invalid');
+      warningEl.classList.add('valid');
+    } else {
+      warningEl.textContent = `⚠ Kata sandi belum sesuai: wajib ${result.missing.join(', ')}.`;
+      warningEl.classList.remove('valid');
+      warningEl.classList.add('invalid');
+    }
+    return result;
+  }
+
+  if (loginPasswordInput && loginPasswordWarning) {
+    loginPasswordInput.addEventListener('input', () =>
+      updatePasswordWarning(loginPasswordInput, loginPasswordWarning)
+    );
+  }
+  if (regPasswordInput && regPasswordWarning) {
+    regPasswordInput.addEventListener('input', () =>
+      updatePasswordWarning(regPasswordInput, regPasswordWarning)
+    );
+  }
 
   const logoutBtn = document.getElementById('logoutBtn');
   const logoutPopup = document.getElementById('logoutPopup');
@@ -182,6 +233,13 @@ export function initAuth(onAuthSuccess) {
       return;
     }
 
+    const pwCheck = updatePasswordWarning(regPasswordInput, regPasswordWarning, true);
+    if (!pwCheck.valid) {
+      toast(`Kata sandi wajib ${pwCheck.missing.join(', ')}!`, 'warn');
+      if (regPasswordInput) regPasswordInput.focus();
+      return;
+    }
+
     const users = getUsers();
     if (users.some((u) => u.username === username)) {
       toast('Username sudah digunakan!', 'warn');
@@ -201,6 +259,7 @@ export function initAuth(onAuthSuccess) {
     await showLoading('Membuat Akun Baru...', 'Menyiapkan ruang belajar StudyHub milikmu 🌸', 1400);
 
     registerForm.reset();
+    updatePasswordWarning(regPasswordInput, regPasswordWarning);
     switchAuthTab('login');
 
     const loginIdentifier = document.getElementById('loginIdentifier');
@@ -220,6 +279,13 @@ export function initAuth(onAuthSuccess) {
     const identifier = document.getElementById('loginIdentifier').value.trim().toLowerCase();
     const password = document.getElementById('loginPassword').value;
 
+    const pwCheck = updatePasswordWarning(loginPasswordInput, loginPasswordWarning, true);
+    if (!pwCheck.valid) {
+      toast(`Kata sandi wajib ${pwCheck.missing.join(', ')}!`, 'warn');
+      if (loginPasswordInput) loginPasswordInput.focus();
+      return;
+    }
+
     const users = getUsers();
     const found = users.find(
       (u) => (u.email === identifier || u.username === identifier) && u.password === password
@@ -236,6 +302,7 @@ export function initAuth(onAuthSuccess) {
     await showLoading('Masuk ke Akun...', `Halo kembali, ${found.name}! Memuat data kuliahmu ✨`, 1300);
 
     loginForm.reset();
+    updatePasswordWarning(loginPasswordInput, loginPasswordWarning);
     enterApp(sessionUser);
     toast(`Berhasil masuk sebagai ${found.name} ✓`);
   });
